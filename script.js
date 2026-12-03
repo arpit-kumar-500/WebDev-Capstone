@@ -21,31 +21,91 @@ siteNav.querySelectorAll('a').forEach(link => {
   });
 });
 
-// ---------- Course category filter ----------
-const chips = document.querySelectorAll('.chip');
-const cards = document.querySelectorAll('.course-card');
+// ---------- Course filters (search, category, level, price, certificate, sort) ----------
+const courseGrid = document.getElementById('course-grid');
+const courseCards = [...courseGrid.querySelectorAll('.course-card')];
+const searchInput = document.getElementById('search');
+const sortSelect = document.getElementById('sort');
+const certOnly = document.getElementById('cert-only');
+const resultCount = document.getElementById('result-count');
 const emptyMsg = document.getElementById('empty-msg');
+const resetBtn = document.getElementById('reset-filters');
+const emptyResetBtn = document.getElementById('empty-reset');
+const filterInputs = document.querySelectorAll('.filters input, .filters select');
 
-chips.forEach(chip => {
-  chip.addEventListener('click', () => {
-    const filter = chip.dataset.filter;
+// Original HTML order, so "Featured" can restore it
+const originalOrder = new Map(courseCards.map((card, index) => [card, index]));
 
-    chips.forEach(c => {
-      const active = c === chip;
-      c.classList.toggle('is-active', active);
-      c.setAttribute('aria-pressed', String(active));
-    });
+// Values of all checked boxes in a group, e.g. ['tech', 'business']
+function checkedValues(name) {
+  return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(input => input.value);
+}
 
-    let visible = 0;
-    cards.forEach(card => {
-      const match = filter === 'all' || card.dataset.category === filter;
-      card.classList.toggle('is-hidden', !match);
-      if (match) visible++;
-    });
+function sortCards(cards, sortBy) {
+  const sorted = [...cards];
+  switch (sortBy) {
+    case 'rating':
+      sorted.sort((a, b) => b.dataset.rating - a.dataset.rating);
+      break;
+    case 'price-low':
+      sorted.sort((a, b) => a.dataset.cost - b.dataset.cost);
+      break;
+    case 'price-high':
+      sorted.sort((a, b) => b.dataset.cost - a.dataset.cost);
+      break;
+    default:
+      sorted.sort((a, b) => originalOrder.get(a) - originalOrder.get(b));
+  }
+  return sorted;
+}
 
-    emptyMsg.hidden = visible > 0;
+function applyFilters() {
+  const query = searchInput.value.trim().toLowerCase();
+  const categories = checkedValues('category');
+  const levels = checkedValues('level');
+  const price = document.querySelector('input[name="price"]:checked').value;
+  const certificateOnly = certOnly.checked;
+
+  // A card must match every active group.
+  // Boxes inside one group use OR (Tech OR Business).
+  // Different groups use AND (Tech AND Beginner).
+  const matches = courseCards.filter(card => {
+    const d = card.dataset;
+    const matchesText = !query || card.textContent.toLowerCase().includes(query);
+    const matchesCategory = !categories.length || categories.includes(d.category);
+    const matchesLevel = !levels.length || levels.includes(d.level);
+    const matchesPrice = price === 'all' || d.price === price;
+    const matchesCert = !certificateOnly || d.cert === 'yes';
+    return matchesText && matchesCategory && matchesLevel && matchesPrice && matchesCert;
   });
+
+  // Show or hide every card
+  courseCards.forEach(card => card.classList.toggle('is-hidden', !matches.includes(card)));
+
+  // Re-order the matching cards in the grid
+  sortCards(matches, sortSelect.value).forEach(card => courseGrid.appendChild(card));
+
+  resultCount.textContent = `Showing ${matches.length} of ${courseCards.length} courses`;
+  emptyMsg.hidden = matches.length > 0;
+}
+
+function resetFilters() {
+  searchInput.value = '';
+  document.querySelectorAll('.filters input[type="checkbox"]').forEach(box => (box.checked = false));
+  document.querySelector('input[name="price"][value="all"]').checked = true;
+  sortSelect.value = 'featured';
+  applyFilters();
+}
+
+filterInputs.forEach(input => {
+  input.addEventListener('input', applyFilters);
+  input.addEventListener('change', applyFilters);
 });
+
+resetBtn.addEventListener('click', resetFilters);
+emptyResetBtn.addEventListener('click', resetFilters);
+
+applyFilters(); // set the initial count
 
 // ---------- Monthly / yearly pricing toggle ----------
 const billingToggle = document.getElementById('billing');
