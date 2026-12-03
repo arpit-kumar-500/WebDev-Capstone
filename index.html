@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Brightpath - online courses in tech, business and creative skills, with mentors and flexible pricing.">
+  <title>Brightpath | Online Learning Platform</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Brightpath home">
+        <span class="logo-mark" aria-hidden="true">B</span>Brightpath
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Open menu</span>
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="#courses">Courses</a>
+        <a href="#mentors">Mentors</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-outline nav-cta">Log in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">New cohorts start every month</p>
+          <h1 id="hero-title">Learn the skills employers are hiring for.</h1>
+          <p class="lede">Practical courses taught by working professionals. Build real projects, get feedback from mentors and earn certificates you can share.</p>
+
+          <div class="hero-actions">
+            <a href="#courses" class="btn btn-primary">Browse courses</a>
+            <a href="#pricing" class="btn btn-outline">View plans</a>
+          </div>
+
+          <ul class="hero-stats">
+            <li><strong>240+</strong> courses</li>
+            <li><strong>85</strong> mentors</li>
+            <li><strong>120k</strong> learners</li>
+          </ul>
+        </div>
+
+        <figure class="hero-media">
+          <img src="images/hero.jpg" alt="A student studying with a laptop and notes at a bright desk" width="640" height="480">
+          <figcaption class="hero-badge">
+            <span class="badge-icon" aria-hidden="true">✓</span>
+            <span><strong>4.8 / 5</strong> average rating</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ COURSES ============ -->
+    <section id="courses" class="section" aria-labelledby="courses-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Courses</p>
+          <h2 id="courses-title">Find the right course for your goals</h2>
+        </header>
+
+        <div class="filter-bar" role="group" aria-label="Filter courses by category">
+          <button type="button" class="chip is-active" aria-pressed="true" data-filter="all">All</button>
+          <button type="button" class="chip" aria-pressed="false" data-filter="tech">Tech</button>
+          <button type="button" class="chip" aria-pressed="false" data-filter="business">Business</button>
+          <button type="button" class="chip" aria-pressed="false" data-filter="creative">Creative</button>
+        </div>
+
+        <div class="course-grid" id="course-grid">
+
+          <article class="course-card" data-category="tech">
+            <div class="card-img"><img src="images/web-dev.jpg" alt="Developer typing code on a laptop" loading="lazy" width="400" height="240"></div>
+            <div class="card-body">
+              <span class="level">Beginner</span>
+              <h3>Modern Web Development</h3>
+              <p>Build responsive sites with HTML, CSS and JavaScript, then deploy your portfolio.</p>
+              <div class="card-meta"><span>10 weeks</span><span class="rating">★ 4.8</span></div>
+              <div class="card-foot"><span class="price">$49</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="creative">
+            <div class="card-img"><img src="images/design.jpg" alt="Colour swatches and sketches on a designer's desk" loading="lazy" width="400" height="240"></div>
+            <div class="card-body">
+              <span class="level">Beginner</span>
+              <h3>Graphic Design Masterclass</h3>
+              <p>Apply colour, type and layout principles to posters, decks and social posts.</p>
+              <div class="card-meta"><span>5 weeks</span><span class="rating">★ 4.5</span></div>
+              <div class="card-foot"><span class="price free">Free</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="business">
+            <div class="card-img"><img src="images/analytics.jpg" alt="Charts and graphs displayed on a computer screen" loading="lazy" width="400" height="240"></div>
+            <div class="card-body">
+              <span class="level">Intermediate</span>
+              <h3>Business Analytics Fundamentals</h3>
+              <p>Turn raw spreadsheets into clear dashboards, KPIs and simple forecasts.</p>
+              <div class="card-meta"><span>6 weeks</span><span class="rating">★ 4.7</span></div>
+              <div class="card-foot"><span class="price">$39</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="tech">
+            <div class="card-img"><img src="images/python.jpg" alt="Close-up of Python code on a dark screen" loading="lazy" width="400" height="240"></div>
+            <div class="card-body">
+              <span class="level">Advanced</span>
+              <h3>Python for Machine Learning</h3>
+              <p>Clean data, train models and explain results clearly to non-technical teams.</p>
+              <div class="card-meta"><span>12 weeks</span><span class="rating">★ 4.9</span></div>
+              <div class="card-foot"><span class="price">$59</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="business">
+            <div class="card-img"><img src="images/marketing.jpg" alt="Team reviewing a marketing plan on a whiteboard" loading="lazy" width="400" height="240"></div>
+            <div class="card-body">
+              <span class="level">Beginner</span>
+              <h3>Digital Marketing Essentials</h3>
+              <p>Plan campaigns, measure reach and grow an audience on a real budget.</p>
+              <div class="card-meta"><span>4 weeks</span><span class="rating">★ 4.4</span></div>
+              <div class="card-foot"><span class="price free">Free</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="creative">
+            <div class="card-img"><img src="images/photography.jpg" alt="Camera lens resting on a wooden table" loading="lazy" width="400" height="240"></div>
+            <div class="card-body">
+              <span class="level">Intermediate</span>
+              <h3>Photography and Lightroom</h3>
+              <p>Shoot in natural light, then edit a consistent look across a full set of photos.</p>
+              <div class="card-meta"><span>4 weeks</span><span class="rating">★ 4.6</span></div>
+              <div class="card-foot"><span class="price">$29</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="empty-msg" id="empty-msg" hidden>No courses in this category yet.</p>
+      </div>
+    </section>
+
+    <!-- ============ MENTORS ============ -->
+    <section id="mentors" class="section tinted" aria-labelledby="mentors-title">
+      <div class="container split">
+        <figure class="split-media">
+          <img src="images/classroom.jpg" alt="Group of learners working together around a table with laptops" loading="lazy" width="640" height="480">
+        </figure>
+
+        <div class="split-copy">
+          <p class="eyebrow">Mentorship</p>
+          <h2 id="mentors-title">Learn from people who do the job</h2>
+          <p>Every course has a working professional who reviews your projects and answers your questions within one working day.</p>
+          <ul class="check-list">
+            <li>Weekly live office hours</li>
+            <li>Written feedback on every project</li>
+            <li>Portfolio review before you graduate</li>
+          </ul>
+          <a href="#pricing" class="btn btn-primary">See what's included</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section" aria-labelledby="reviews-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Learner stories</p>
+          <h2 id="reviews-title">Real results from real learners</h2>
+        </header>
+
+        <div class="review-grid">
+          <figure class="review">
+            <blockquote><p>"The web development course took me from zero to my first freelance client in four months."</p></blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">AK</span>
+              <span><strong>Aisha K.</strong><small>Freelance Developer</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="review">
+            <blockquote><p>"Clear lessons, real projects and supportive mentors. It fits around my job perfectly."</p></blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">JM</span>
+              <span><strong>James M.</strong><small>Operations Manager</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="review">
+            <blockquote><p>"I earned my analytics certificate and was promoted within three months."</p></blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">SL</span>
+              <span><strong>Sophia L.</strong><small>Data Analyst</small></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section id="pricing" class="section tinted" aria-labelledby="pricing-title">
+      <div class="container">
+        <header class="section-head center">
+          <p class="eyebrow">Pricing</p>
+          <h2 id="pricing-title">Simple plans with no hidden fees</h2>
+
+          <label class="billing-toggle">
+            <span>Monthly</span>
+            <input type="checkbox" id="billing">
+            <span class="switch" aria-hidden="true"></span>
+            <span>Yearly <em>save 20%</em></span>
+          </label>
+        </header>
+
+        <div class="plan-grid">
+          <article class="plan">
+            <h3>Starter</h3>
+            <p class="plan-price"><span class="currency">$</span><span class="amount" data-monthly="9" data-yearly="7">9</span><span class="per">/month</span></p>
+            <ul>
+              <li>100+ introductory courses</li>
+              <li>Mobile learning</li>
+              <li>Community forum</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline btn-block">Choose Starter</a>
+          </article>
+
+          <article class="plan featured">
+            <span class="plan-tag">Most popular</span>
+            <h3>Pro</h3>
+            <p class="plan-price"><span class="currency">$</span><span class="amount" data-monthly="19" data-yearly="15">19</span><span class="per">/month</span></p>
+            <ul>
+              <li>Everything in Starter</li>
+              <li>Unlimited course access</li>
+              <li>Verified certificates</li>
+              <li>Monthly mentor session</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary btn-block">Choose Pro</a>
+          </article>
+
+          <article class="plan">
+            <h3>Team</h3>
+            <p class="plan-price"><span class="currency">$</span><span class="amount" data-monthly="49" data-yearly="39">49</span><span class="per">/month</span></p>
+            <ul>
+              <li>Everything in Pro</li>
+              <li>Up to 25 seats</li>
+              <li>Progress dashboard</li>
+              <li>Priority support</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline btn-block">Choose Team</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <header class="section-head center">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Questions you may have</h2>
+        </header>
+
+        <div class="faq">
+          <details open>
+            <summary>Do I need prior experience?</summary>
+            <p>No. Every course shows its level. Beginner courses assume no background, and you can move up to harder levels at any time.</p>
+          </details>
+          <details>
+            <summary>Are the certificates recognised by employers?</summary>
+            <p>Certificates confirm completion and link to the projects you built. Many learners add them to their LinkedIn profile.</p>
+          </details>
+          <details>
+            <summary>Can I pause my subscription?</summary>
+            <p>Yes. You can pause for up to two months a year from your account settings without losing your progress.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section tinted" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Talk to our team</h2>
+          <p>Questions about a course, a plan or your account? We reply within one working day.</p>
+          <ul class="contact-list">
+            <li><strong>Email</strong><a href="mailto:hello@brightpath.example">hello@brightpath.example</a></li>
+            <li><strong>Phone</strong><a href="tel:+911234567890">+91 12345 67890</a></li>
+            <li><strong>Hours</strong><span>Mon to Fri, 9 AM to 6 PM</span></li>
+          </ul>
+        </div>
+
+        <form class="form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Full name <span aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" placeholder="e.g. Arpit Kumar" required aria-describedby="name-error">
+              <span class="form-error" id="name-error"></span>
+            </div>
+            <div class="field">
+              <label for="email">Email <span aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required aria-describedby="email-error">
+              <span class="form-error" id="email-error"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="topic">Topic <span aria-hidden="true">*</span></label>
+            <select id="topic" name="topic" required aria-describedby="topic-error">
+              <option value="">Choose a topic</option>
+              <option>Course enquiry</option>
+              <option>Pricing and plans</option>
+              <option>Technical support</option>
+              <option>Become a mentor</option>
+            </select>
+            <span class="form-error" id="topic-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="message">Message <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell us what you would like to learn..." required aria-describedby="message-error"></textarea>
+            <span class="form-error" id="message-error"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Send message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="logo light"><span class="logo-mark" aria-hidden="true">B</span>Brightpath</p>
+        <p class="footer-tag">Practical learning for working people.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.6V4.3c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.5H7.6V14h2.7v8z"/></svg>
+          </a>
+          <a href="#" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2h7l4.8 6.4L18.2 2zm-1.2 18h1.9L7.1 3.9H5.1L17 20z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.8-.9-1.8-.9-2.3-1C16.5 3.6 12 3.6 12 3.6s-4.5 0-7.8.3c-.5.1-1.5.1-2.3 1C1.2 5.6 1 7.2 1 7.2S.8 9 .8 10.9v1.8c0 1.8.2 3.7.2 3.7s.2 1.6.9 2.3c.8.9 1.9.8 2.4.9 1.7.2 7.7.3 7.7.3s4.5 0 7.8-.3c.5-.1 1.5-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.8.2-3.7v-1.8C23.2 9 23 7.2 23 7.2zM9.7 15V8.6l6.1 3.2-6.1 3.2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Footer explore">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#mentors">Mentors</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Footer support">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact">Log in</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <p class="copyright">&copy; <span id="year">2026</span> Brightpath. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
