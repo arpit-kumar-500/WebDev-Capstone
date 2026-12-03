@@ -70,7 +70,7 @@
       </div>
     </section>
 
-    <!-- ============ COURSES ============ -->
+    <!-- ============ COURSES (filters + grid) ============ -->
     <section id="courses" class="section" aria-labelledby="courses-title">
       <div class="container">
         <header class="section-head">
@@ -78,84 +78,137 @@
           <h2 id="courses-title">Find the right course for your goals</h2>
         </header>
 
-        <div class="filter-bar" role="group" aria-label="Filter courses by category">
-          <button type="button" class="chip is-active" aria-pressed="true" data-filter="all">All</button>
-          <button type="button" class="chip" aria-pressed="false" data-filter="tech">Tech</button>
-          <button type="button" class="chip" aria-pressed="false" data-filter="business">Business</button>
-          <button type="button" class="chip" aria-pressed="false" data-filter="creative">Creative</button>
+        <div class="courses-layout">
+
+          <!-- Filter panel -->
+          <aside class="filters" aria-labelledby="filters-title">
+            <div class="filters-head">
+              <h3 id="filters-title">Filters</h3>
+              <button type="button" class="link-btn" id="reset-filters">Reset all</button>
+            </div>
+
+            <div class="filter-group">
+              <label for="search">Search courses</label>
+              <input type="search" id="search" placeholder="e.g. Python, design, Excel">
+            </div>
+
+            <fieldset class="filter-group">
+              <legend>Category</legend>
+              <label class="check"><input type="checkbox" name="category" value="tech"> Tech</label>
+              <label class="check"><input type="checkbox" name="category" value="business"> Business</label>
+              <label class="check"><input type="checkbox" name="category" value="creative"> Creative</label>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend>Level</legend>
+              <label class="check"><input type="checkbox" name="level" value="beginner"> Beginner</label>
+              <label class="check"><input type="checkbox" name="level" value="intermediate"> Intermediate</label>
+              <label class="check"><input type="checkbox" name="level" value="advanced"> Advanced</label>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend>Price</legend>
+              <label class="check"><input type="radio" name="price" value="all" checked> All prices</label>
+              <label class="check"><input type="radio" name="price" value="free"> Free</label>
+              <label class="check"><input type="radio" name="price" value="paid"> Paid</label>
+            </fieldset>
+
+            <div class="filter-group">
+              <label class="check"><input type="checkbox" id="cert-only"> Certificate included</label>
+            </div>
+
+            <div class="filter-group">
+              <label for="sort">Sort by</label>
+              <select id="sort">
+                <option value="featured">Featured</option>
+                <option value="rating">Highest rated</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+              </select>
+            </div>
+          </aside>
+
+          <!-- Results -->
+          <div class="courses-main">
+            <p class="result-count" id="result-count" aria-live="polite"></p>
+
+            <div class="course-grid" id="course-grid">
+
+              <article class="course-card" data-category="tech" data-level="beginner" data-price="paid" data-cert="yes" data-cost="49" data-rating="4.8">
+                <div class="card-img"><img src="images/web-dev.jpg" alt="Developer typing code on a laptop" loading="lazy" width="400" height="240"></div>
+                <div class="card-body">
+                  <span class="level">Beginner</span>
+                  <h3>Modern Web Development</h3>
+                  <p>Build responsive sites with HTML, CSS and JavaScript, then deploy your portfolio.</p>
+                  <div class="card-meta"><span>10 weeks</span><span class="rating">★ 4.8</span></div>
+                  <div class="card-foot"><span class="price">$49</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
+                </div>
+              </article>
+
+              <article class="course-card" data-category="creative" data-level="beginner" data-price="free" data-cert="no" data-cost="0" data-rating="4.5">
+                <div class="card-img"><img src="images/design.jpg" alt="Colour swatches and sketches on a designer's desk" loading="lazy" width="400" height="240"></div>
+                <div class="card-body">
+                  <span class="level">Beginner</span>
+                  <h3>Graphic Design Masterclass</h3>
+                  <p>Apply colour, type and layout principles to posters, decks and social posts.</p>
+                  <div class="card-meta"><span>5 weeks</span><span class="rating">★ 4.5</span></div>
+                  <div class="card-foot"><span class="price free">Free</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
+                </div>
+              </article>
+
+              <article class="course-card" data-category="business" data-level="intermediate" data-price="paid" data-cert="yes" data-cost="39" data-rating="4.7">
+                <div class="card-img"><img src="images/analytics.jpg" alt="Charts and graphs displayed on a computer screen" loading="lazy" width="400" height="240"></div>
+                <div class="card-body">
+                  <span class="level">Intermediate</span>
+                  <h3>Business Analytics Fundamentals</h3>
+                  <p>Turn raw spreadsheets into clear dashboards, KPIs and simple forecasts.</p>
+                  <div class="card-meta"><span>6 weeks</span><span class="rating">★ 4.7</span></div>
+                  <div class="card-foot"><span class="price">$39</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
+                </div>
+              </article>
+
+              <article class="course-card" data-category="tech" data-level="advanced" data-price="paid" data-cert="yes" data-cost="59" data-rating="4.9">
+                <div class="card-img"><img src="images/python.jpg" alt="Close-up of Python code on a dark screen" loading="lazy" width="400" height="240"></div>
+                <div class="card-body">
+                  <span class="level">Advanced</span>
+                  <h3>Python for Machine Learning</h3>
+                  <p>Clean data, train models and explain results clearly to non-technical teams.</p>
+                  <div class="card-meta"><span>12 weeks</span><span class="rating">★ 4.9</span></div>
+                  <div class="card-foot"><span class="price">$59</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
+                </div>
+              </article>
+
+              <article class="course-card" data-category="business" data-level="beginner" data-price="free" data-cert="no" data-cost="0" data-rating="4.4">
+                <div class="card-img"><img src="images/marketing.jpg" alt="Team reviewing a marketing plan on a whiteboard" loading="lazy" width="400" height="240"></div>
+                <div class="card-body">
+                  <span class="level">Beginner</span>
+                  <h3>Digital Marketing Essentials</h3>
+                  <p>Plan campaigns, measure reach and grow an audience on a real budget.</p>
+                  <div class="card-meta"><span>4 weeks</span><span class="rating">★ 4.4</span></div>
+                  <div class="card-foot"><span class="price free">Free</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
+                </div>
+              </article>
+
+              <article class="course-card" data-category="creative" data-level="intermediate" data-price="paid" data-cert="yes" data-cost="29" data-rating="4.6">
+                <div class="card-img"><img src="images/photography.jpg" alt="Camera lens resting on a wooden table" loading="lazy" width="400" height="240"></div>
+                <div class="card-body">
+                  <span class="level">Intermediate</span>
+                  <h3>Photography and Lightroom</h3>
+                  <p>Shoot in natural light, then edit a consistent look across a full set of photos.</p>
+                  <div class="card-meta"><span>4 weeks</span><span class="rating">★ 4.6</span></div>
+                  <div class="card-foot"><span class="price">$29</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
+                </div>
+              </article>
+
+            </div>
+
+            <div class="empty-msg" id="empty-msg" hidden>
+              <p>No courses match these filters.</p>
+              <button type="button" class="btn btn-outline btn-sm" id="empty-reset">Clear filters</button>
+            </div>
+          </div>
+
         </div>
-
-        <div class="course-grid" id="course-grid">
-
-          <article class="course-card" data-category="tech">
-            <div class="card-img"><img src="images/web-dev.jpg" alt="Developer typing code on a laptop" loading="lazy" width="400" height="240"></div>
-            <div class="card-body">
-              <span class="level">Beginner</span>
-              <h3>Modern Web Development</h3>
-              <p>Build responsive sites with HTML, CSS and JavaScript, then deploy your portfolio.</p>
-              <div class="card-meta"><span>10 weeks</span><span class="rating">★ 4.8</span></div>
-              <div class="card-foot"><span class="price">$49</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
-            </div>
-          </article>
-
-          <article class="course-card" data-category="creative">
-            <div class="card-img"><img src="images/design.jpg" alt="Colour swatches and sketches on a designer's desk" loading="lazy" width="400" height="240"></div>
-            <div class="card-body">
-              <span class="level">Beginner</span>
-              <h3>Graphic Design Masterclass</h3>
-              <p>Apply colour, type and layout principles to posters, decks and social posts.</p>
-              <div class="card-meta"><span>5 weeks</span><span class="rating">★ 4.5</span></div>
-              <div class="card-foot"><span class="price free">Free</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
-            </div>
-          </article>
-
-          <article class="course-card" data-category="business">
-            <div class="card-img"><img src="images/analytics.jpg" alt="Charts and graphs displayed on a computer screen" loading="lazy" width="400" height="240"></div>
-            <div class="card-body">
-              <span class="level">Intermediate</span>
-              <h3>Business Analytics Fundamentals</h3>
-              <p>Turn raw spreadsheets into clear dashboards, KPIs and simple forecasts.</p>
-              <div class="card-meta"><span>6 weeks</span><span class="rating">★ 4.7</span></div>
-              <div class="card-foot"><span class="price">$39</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
-            </div>
-          </article>
-
-          <article class="course-card" data-category="tech">
-            <div class="card-img"><img src="images/python.jpg" alt="Close-up of Python code on a dark screen" loading="lazy" width="400" height="240"></div>
-            <div class="card-body">
-              <span class="level">Advanced</span>
-              <h3>Python for Machine Learning</h3>
-              <p>Clean data, train models and explain results clearly to non-technical teams.</p>
-              <div class="card-meta"><span>12 weeks</span><span class="rating">★ 4.9</span></div>
-              <div class="card-foot"><span class="price">$59</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
-            </div>
-          </article>
-
-          <article class="course-card" data-category="business">
-            <div class="card-img"><img src="images/marketing.jpg" alt="Team reviewing a marketing plan on a whiteboard" loading="lazy" width="400" height="240"></div>
-            <div class="card-body">
-              <span class="level">Beginner</span>
-              <h3>Digital Marketing Essentials</h3>
-              <p>Plan campaigns, measure reach and grow an audience on a real budget.</p>
-              <div class="card-meta"><span>4 weeks</span><span class="rating">★ 4.4</span></div>
-              <div class="card-foot"><span class="price free">Free</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
-            </div>
-          </article>
-
-          <article class="course-card" data-category="creative">
-            <div class="card-img"><img src="images/photography.jpg" alt="Camera lens resting on a wooden table" loading="lazy" width="400" height="240"></div>
-            <div class="card-body">
-              <span class="level">Intermediate</span>
-              <h3>Photography and Lightroom</h3>
-              <p>Shoot in natural light, then edit a consistent look across a full set of photos.</p>
-              <div class="card-meta"><span>4 weeks</span><span class="rating">★ 4.6</span></div>
-              <div class="card-foot"><span class="price">$29</span><a href="#contact" class="btn btn-primary btn-sm">Enrol</a></div>
-            </div>
-          </article>
-
-        </div>
-
-        <p class="empty-msg" id="empty-msg" hidden>No courses in this category yet.</p>
       </div>
     </section>
 
